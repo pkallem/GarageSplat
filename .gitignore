@@ -1,0 +1,15 @@
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+data/
+eval/data/
+eval/out/
+third_party/
+frontend/dist/
+
+frontend/dist-showroom/
+.vercel
+.env*
