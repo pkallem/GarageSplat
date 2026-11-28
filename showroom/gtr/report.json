@@ -1,0 +1,271 @@
+{
+ "preset": "balanced",
+ "backend": "Stable Fast 3D (MLX)",
+ "primary": "gtr_left_front",
+ "stages": [
+  {
+   "name": "Photo analysis",
+   "seconds": 5.18
+  },
+  {
+   "name": "Initial 3D shape",
+   "seconds": 2.35
+  },
+  {
+   "name": "Camera and shape solve",
+   "seconds": 7.6
+  },
+  {
+   "name": "Geometry corrections",
+   "seconds": 2.32
+  },
+  {
+   "name": "UV unwrap",
+   "seconds": 2.4
+  },
+  {
+   "name": "Photo texturing",
+   "seconds": 7.12
+  },
+  {
+   "name": "Export",
+   "seconds": 0.64
+  }
+ ],
+ "refinements": [
+  {
+   "step": "Match proportions to photos",
+   "accepted": true,
+   "before": {
+    "iou": 0.9031,
+    "parts": 0.1002
+   },
+   "after": {
+    "iou": 0.9666,
+    "parts": 0.102
+   },
+   "detail": "length x1.25"
+  },
+  {
+   "step": "Complete the unseen side by symmetry",
+   "accepted": false,
+   "before": {
+    "iou": 0.9666,
+    "parts": 0.8772
+   },
+   "after": {
+    "iou": 0.9598,
+    "parts": 0.8734
+   },
+   "detail": "26% of the surface"
+  },
+  {
+   "step": "Smooth body panels",
+   "accepted": true,
+   "before": {
+    "iou": 0.9666,
+    "parts": 0.8772
+   },
+   "after": {
+    "iou": 0.9667,
+    "parts": 0.8736
+   },
+   "detail": ""
+  },
+  {
+   "step": "Fit outline: gtr_left_rear",
+   "accepted": false,
+   "before": {
+    "iou": 0.9696,
+    "parts": 0.8475,
+    "roughness": 0.0138
+   },
+   "after": {
+    "iou": 0.9617,
+    "parts": 0.8403,
+    "roughness": 0.0145
+   },
+   "detail": "suggested by metrics, judged on the other photos"
+  },
+  {
+   "step": "Fit outline: gtr_left",
+   "accepted": false,
+   "before": {
+    "iou": 0.9692,
+    "parts": 0.8042,
+    "roughness": 0.0138
+   },
+   "after": {
+    "iou": 0.9611,
+    "parts": 0.7858,
+    "roughness": 0.0143
+   },
+   "detail": "suggested by metrics, judged on the other photos"
+  },
+  {
+   "step": "Realign photo: gtr_left_rear",
+   "accepted": true,
+   "before": {
+    "iou": 0.9667,
+    "parts": 0.8167,
+    "roughness": 0.0138
+   },
+   "after": {
+    "iou": 0.9664,
+    "parts": 0.8216,
+    "roughness": 0.0138
+   },
+   "detail": "suggested by metrics"
+  },
+  {
+   "step": "Fit outline: gtr_left_rear",
+   "accepted": false,
+   "before": {
+    "iou": 0.9696,
+    "parts": 0.8475,
+    "roughness": 0.0138
+   },
+   "after": {
+    "iou": 0.9617,
+    "parts": 0.8389,
+    "roughness": 0.0146
+   },
+   "detail": "suggested by metrics, judged on the other photos"
+  },
+  {
+   "step": "Rebuild round wheels",
+   "accepted": true,
+   "before": {
+    "iou": 0.9664
+   },
+   "after": {
+    "iou": 0.9555
+   },
+   "detail": "mask overlap 0.73"
+  }
+ ],
+ "metrics": {
+  "initial": {
+   "iou": 0.9030542766170725,
+   "parts": 0.10022951209504705,
+   "psnr": 11.950415483072458,
+   "ssim": 0.21959690377116203
+  },
+  "refined": {
+   "iou": 0.9552345000301167,
+   "psnr": 15.280485356823917,
+   "ssim": 0.6114040911197662
+  }
+ },
+ "coverage": {
+  "observed": 0.566,
+  "inferred": 0.255,
+  "uncertain": 0.18
+ },
+ "views": [
+  {
+   "name": "gtr_left_front",
+   "facing": "front-left",
+   "quality": {
+    "score": 0.954,
+    "sharpness": 1.0,
+    "exposure": 0.768,
+    "coverage": 1.0,
+    "complete": 1.0
+   },
+   "warnings": [],
+   "iou": 0.977,
+   "used": true,
+   "azimuth": 28.0
+  },
+  {
+   "name": "gtr_left",
+   "facing": "left",
+   "quality": {
+    "score": 0.94,
+    "sharpness": 1.0,
+    "exposure": 0.702,
+    "coverage": 1.0,
+    "complete": 1.0
+   },
+   "warnings": [],
+   "iou": 0.959,
+   "used": true,
+   "azimuth": 99.5
+  },
+  {
+   "name": "gtr_left_rear",
+   "facing": "rear-left",
+   "quality": {
+    "score": 0.949,
+    "sharpness": 1.0,
+    "exposure": 0.744,
+    "coverage": 1.0,
+    "complete": 1.0
+   },
+   "warnings": [],
+   "iou": 0.958,
+   "used": true,
+   "azimuth": 141.3
+  },
+  {
+   "name": "gtr_rear",
+   "facing": "rear",
+   "quality": {
+    "score": 0.948,
+    "sharpness": 1.0,
+    "exposure": 0.739,
+    "coverage": 1.0,
+    "complete": 1.0
+   },
+   "warnings": [],
+   "iou": 0.973,
+   "used": true,
+   "azimuth": 181.1
+  }
+ ],
+ "memory": {
+  "peak_process_gb": 9.88,
+  "least_free_gb": 7.45,
+  "swap_growth_gb": 0.0
+ },
+ "notes": [],
+ "paint": [
+  0.3707,
+  0.3738,
+  0.3421
+ ],
+ "wheels": {
+  "x_front": 0.4901387153950519,
+  "x_rear": -0.6731876731847906,
+  "radius": 0.14251822320787125,
+  "y_outer": 0.3976187574333121,
+  "ground": 0.0,
+  "iou": 0.7281836119816475,
+  "baseline_iou": 0.6612241738622753,
+  "width": 0.105,
+  "centres": {
+   "front_left": [
+    0.4901387153950519,
+    0.3976187574333121,
+    0.14251822320787125
+   ],
+   "front_right": [
+    0.4901387153950519,
+    -0.3976187574333121,
+    0.14251822320787125
+   ],
+   "rear_left": [
+    -0.6731876731847906,
+    0.3976187574333121,
+    0.14251822320787125
+   ],
+   "rear_right": [
+    -0.6731876731847906,
+    -0.3976187574333121,
+    0.14251822320787125
+   ]
+  }
+ },
+ "seconds": 27.7
+}

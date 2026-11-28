@@ -1,0 +1,263 @@
+{
+ "preset": "balanced",
+ "backend": "TripoSR (PyTorch / Metal)",
+ "primary": "mx5_front_right",
+ "stages": [
+  {
+   "name": "Photo analysis",
+   "seconds": 4.56
+  },
+  {
+   "name": "Initial 3D shape",
+   "seconds": 6.03
+  },
+  {
+   "name": "Camera and shape solve",
+   "seconds": 6.6
+  },
+  {
+   "name": "Geometry corrections",
+   "seconds": 2.2
+  },
+  {
+   "name": "UV unwrap",
+   "seconds": 4.97
+  },
+  {
+   "name": "Photo texturing",
+   "seconds": 7.48
+  },
+  {
+   "name": "Export",
+   "seconds": 0.62
+  }
+ ],
+ "refinements": [
+  {
+   "step": "Equalise wheels and level the car",
+   "accepted": true,
+   "before": {},
+   "after": {},
+   "detail": "front wheels were 0.79x the rear"
+  },
+  {
+   "step": "Match proportions to photos",
+   "accepted": true,
+   "before": {
+    "iou": 0.9197,
+    "parts": 0.5899
+   },
+   "after": {
+    "iou": 0.9617,
+    "parts": 0.6101
+   },
+   "detail": "length x1.19"
+  },
+  {
+   "step": "Complete the unseen side by symmetry",
+   "accepted": true,
+   "before": {
+    "iou": 0.9617,
+    "parts": 0.9106
+   },
+   "after": {
+    "iou": 0.9607,
+    "parts": 0.9101
+   },
+   "detail": "35% of the surface"
+  },
+  {
+   "step": "Smooth body panels",
+   "accepted": true,
+   "before": {
+    "iou": 0.9607,
+    "parts": 0.9101
+   },
+   "after": {
+    "iou": 0.9607,
+    "parts": 0.9071
+   },
+   "detail": ""
+  },
+  {
+   "step": "Fit outline: mx5_right",
+   "accepted": false,
+   "before": {
+    "iou": 0.9663,
+    "parts": 0.9359,
+    "roughness": 0.0167
+   },
+   "after": {
+    "iou": 0.9594,
+    "parts": 0.9249,
+    "roughness": 0.0177
+   },
+   "detail": "suggested by metrics, judged on the other photos"
+  },
+  {
+   "step": "Realign photo: mx5_right",
+   "accepted": false,
+   "before": {
+    "iou": 0.9607,
+    "parts": 0.9108,
+    "roughness": 0.0167
+   },
+   "after": {
+    "iou": 0.9609,
+    "parts": 0.9109,
+    "roughness": 0.0167
+   },
+   "detail": "suggested by metrics"
+  },
+  {
+   "step": "Fit outline: mx5_front_right",
+   "accepted": false,
+   "before": {
+    "iou": 0.9587,
+    "parts": 0.896,
+    "roughness": 0.0167
+   },
+   "after": {
+    "iou": 0.9521,
+    "parts": 0.8899,
+    "roughness": 0.0169
+   },
+   "detail": "suggested by metrics, judged on the other photos"
+  },
+  {
+   "step": "Fit outline: mx5_rear_right",
+   "accepted": false,
+   "before": {
+    "iou": 0.9571,
+    "parts": 0.9004,
+    "roughness": 0.0167
+   },
+   "after": {
+    "iou": 0.9498,
+    "parts": 0.8987,
+    "roughness": 0.0169
+   },
+   "detail": "suggested by metrics, judged on the other photos"
+  },
+  {
+   "step": "Rebuild round wheels",
+   "accepted": true,
+   "before": {
+    "iou": 0.9607
+   },
+   "after": {
+    "iou": 0.953
+   },
+   "detail": "mask overlap 0.89"
+  }
+ ],
+ "metrics": {
+  "initial": {
+   "iou": 0.9197273344152584,
+   "parts": 0.5899012769792481,
+   "psnr": 14.774793897777835,
+   "ssim": 0.3422530988852183
+  },
+  "refined": {
+   "iou": 0.9528259874890438,
+   "psnr": 16.504273630988113,
+   "ssim": 0.6649502515792847
+  }
+ },
+ "coverage": {
+  "observed": 0.488,
+  "inferred": 0.298,
+  "uncertain": 0.213
+ },
+ "views": [
+  {
+   "name": "mx5_front_right",
+   "facing": "front-right",
+   "quality": {
+    "score": 0.995,
+    "sharpness": 1.0,
+    "exposure": 0.974,
+    "coverage": 1.0,
+    "complete": 1.0
+   },
+   "warnings": [],
+   "iou": 0.969,
+   "used": true,
+   "azimuth": 316.8
+  },
+  {
+   "name": "mx5_right",
+   "facing": "right",
+   "quality": {
+    "score": 0.999,
+    "sharpness": 1.0,
+    "exposure": 0.996,
+    "coverage": 1.0,
+    "complete": 1.0
+   },
+   "warnings": [],
+   "iou": 0.949,
+   "used": true,
+   "azimuth": 260.5
+  },
+  {
+   "name": "mx5_rear_right",
+   "facing": "rear-right",
+   "quality": {
+    "score": 0.998,
+    "sharpness": 1.0,
+    "exposure": 0.992,
+    "coverage": 1.0,
+    "complete": 1.0
+   },
+   "warnings": [],
+   "iou": 0.968,
+   "used": true,
+   "azimuth": 219.6
+  }
+ ],
+ "memory": {
+  "peak_process_gb": 6.53,
+  "least_free_gb": 7.12,
+  "swap_growth_gb": 0.0
+ },
+ "notes": [],
+ "paint": [
+  0.188,
+  0.2148,
+  0.2195
+ ],
+ "wheels": {
+  "x_front": 0.4710857574923577,
+  "x_rear": -0.6494480891411112,
+  "radius": 0.13444358860117553,
+  "y_outer": 0.3901152931247027,
+  "ground": 0.0,
+  "iou": 0.8945027323115676,
+  "baseline_iou": 0.8543321157477556,
+  "width": 0.105,
+  "centres": {
+   "front_left": [
+    0.4710857574923577,
+    0.3901152931247027,
+    0.13444358860117553
+   ],
+   "front_right": [
+    0.4710857574923577,
+    -0.3901152931247027,
+    0.13444358860117553
+   ],
+   "rear_left": [
+    -0.6494480891411112,
+    0.3901152931247027,
+    0.13444358860117553
+   ],
+   "rear_right": [
+    -0.6494480891411112,
+    -0.3901152931247027,
+    0.13444358860117553
+   ]
+  }
+ },
+ "seconds": 32.6
+}

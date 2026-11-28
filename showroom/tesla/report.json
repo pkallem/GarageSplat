@@ -1,0 +1,293 @@
+{
+ "preset": "balanced",
+ "backend": "TripoSR (PyTorch / Metal)",
+ "primary": "tesla_front_left",
+ "stages": [
+  {
+   "name": "Photo analysis",
+   "seconds": 5.67
+  },
+  {
+   "name": "Initial 3D shape",
+   "seconds": 6.06
+  },
+  {
+   "name": "Camera and shape solve",
+   "seconds": 11.55
+  },
+  {
+   "name": "Geometry corrections",
+   "seconds": 2.82
+  },
+  {
+   "name": "UV unwrap",
+   "seconds": 3.65
+  },
+  {
+   "name": "Photo texturing",
+   "seconds": 8.49
+  },
+  {
+   "name": "Export",
+   "seconds": 0.68
+  }
+ ],
+ "refinements": [
+  {
+   "step": "Equalise wheels and level the car",
+   "accepted": true,
+   "before": {},
+   "after": {},
+   "detail": "front wheels were 1.33x the rear"
+  },
+  {
+   "step": "Match proportions to photos",
+   "accepted": true,
+   "before": {
+    "iou": 0.9246,
+    "parts": 0.5152
+   },
+   "after": {
+    "iou": 0.97,
+    "parts": 0.5803
+   },
+   "detail": "length x1.53"
+  },
+  {
+   "step": "Complete the unseen side by symmetry",
+   "accepted": true,
+   "before": {
+    "iou": 0.97,
+    "parts": 0.9489
+   },
+   "after": {
+    "iou": 0.9683,
+    "parts": 0.9468
+   },
+   "detail": "25% of the surface"
+  },
+  {
+   "step": "Smooth body panels",
+   "accepted": true,
+   "before": {
+    "iou": 0.9683,
+    "parts": 0.9468
+   },
+   "after": {
+    "iou": 0.9683,
+    "parts": 0.9461
+   },
+   "detail": ""
+  },
+  {
+   "step": "Fit outline: tesla_rear_right",
+   "accepted": false,
+   "before": {
+    "iou": 0.9699,
+    "parts": 0.9193,
+    "roughness": 0.012
+   },
+   "after": {
+    "iou": 0.9602,
+    "parts": 0.9109,
+    "roughness": 0.0125
+   },
+   "detail": "suggested by metrics, judged on the other photos"
+  },
+  {
+   "step": "Fit outline: tesla_rear",
+   "accepted": false,
+   "before": {
+    "iou": 0.9695,
+    "parts": 0.9257,
+    "roughness": 0.012
+   },
+   "after": {
+    "iou": 0.9676,
+    "parts": 0.9248,
+    "roughness": 0.0124
+   },
+   "detail": "suggested by metrics, judged on the other photos"
+  },
+  {
+   "step": "Fit outline: tesla_front",
+   "accepted": false,
+   "before": {
+    "iou": 0.9686,
+    "parts": 0.9115,
+    "roughness": 0.012
+   },
+   "after": {
+    "iou": 0.9676,
+    "parts": 0.9113,
+    "roughness": 0.0122
+   },
+   "detail": "suggested by metrics, judged on the other photos"
+  },
+  {
+   "step": "Realign photo: tesla_rear_right",
+   "accepted": false,
+   "before": {
+    "iou": 0.9683,
+    "parts": 0.9159,
+    "roughness": 0.012
+   },
+   "after": {
+    "iou": 0.9689,
+    "parts": 0.9156,
+    "roughness": 0.012
+   },
+   "detail": "suggested by metrics"
+  },
+  {
+   "step": "Rebuild round wheels",
+   "accepted": true,
+   "before": {
+    "iou": 0.9683
+   },
+   "after": {
+    "iou": 0.9502
+   },
+   "detail": "mask overlap 0.73"
+  }
+ ],
+ "metrics": {
+  "initial": {
+   "iou": 0.9246028697419039,
+   "parts": 0.5151557843851917,
+   "psnr": 11.520507644414788,
+   "ssim": 0.37303993105888367
+  },
+  "refined": {
+   "iou": 0.9498482115353422,
+   "psnr": 16.893914649614704,
+   "ssim": 0.7572571873664856
+  }
+ },
+ "coverage": {
+  "observed": 0.818,
+  "inferred": 0.049,
+  "uncertain": 0.133
+ },
+ "views": [
+  {
+   "name": "tesla_front",
+   "facing": "front",
+   "quality": {
+    "score": 0.993,
+    "sharpness": 1.0,
+    "exposure": 0.963,
+    "coverage": 1.0,
+    "complete": 1.0
+   },
+   "warnings": [],
+   "iou": 0.969,
+   "used": true,
+   "azimuth": 0.7
+  },
+  {
+   "name": "tesla_front_left",
+   "facing": "front-left",
+   "quality": {
+    "score": 0.98,
+    "sharpness": 1.0,
+    "exposure": 0.902,
+    "coverage": 1.0,
+    "complete": 1.0
+   },
+   "warnings": [],
+   "iou": 0.982,
+   "used": true,
+   "azimuth": 33.9
+  },
+  {
+   "name": "tesla_left",
+   "facing": "left",
+   "quality": {
+    "score": 0.988,
+    "sharpness": 1.0,
+    "exposure": 0.94,
+    "coverage": 1.0,
+    "complete": 1.0
+   },
+   "warnings": [],
+   "iou": 0.969,
+   "used": true,
+   "azimuth": 98.0
+  },
+  {
+   "name": "tesla_rear",
+   "facing": "rear",
+   "quality": {
+    "score": 0.998,
+    "sharpness": 1.0,
+    "exposure": 0.992,
+    "coverage": 1.0,
+    "complete": 1.0
+   },
+   "warnings": [],
+   "iou": 0.963,
+   "used": true,
+   "azimuth": 176.7
+  },
+  {
+   "name": "tesla_rear_right",
+   "facing": "rear-right",
+   "quality": {
+    "score": 0.985,
+    "sharpness": 1.0,
+    "exposure": 0.924,
+    "coverage": 1.0,
+    "complete": 1.0
+   },
+   "warnings": [],
+   "iou": 0.967,
+   "used": true,
+   "azimuth": 219.0
+  }
+ ],
+ "memory": {
+  "peak_process_gb": 6.59,
+  "least_free_gb": 6.49,
+  "swap_growth_gb": 0.0
+ },
+ "notes": [],
+ "paint": [
+  0.832,
+  0.8177,
+  0.7817
+ ],
+ "wheels": {
+  "x_front": 0.5664522411691627,
+  "x_rear": -0.6427134139102816,
+  "radius": 0.14565927578021373,
+  "y_outer": 0.4079604572917771,
+  "ground": 0.0,
+  "iou": 0.7326676743455027,
+  "baseline_iou": 0.7129967568028841,
+  "width": 0.105,
+  "centres": {
+   "front_left": [
+    0.5664522411691627,
+    0.4079604572917771,
+    0.14565927578021373
+   ],
+   "front_right": [
+    0.5664522411691627,
+    -0.4079604572917771,
+    0.14565927578021373
+   ],
+   "rear_left": [
+    -0.6427134139102816,
+    0.4079604572917771,
+    0.14565927578021373
+   ],
+   "rear_right": [
+    -0.6427134139102816,
+    -0.4079604572917771,
+    0.14565927578021373
+   ]
+  }
+ },
+ "seconds": 39.0
+}
