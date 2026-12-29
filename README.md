@@ -159,7 +159,7 @@ Automatic picks between the first two by number of photos. Neither wins every ti
 
 ## Measured results
 
-Measured on an Apple M6 with 24 GB of memory. It has not been tested on an M1 or a 16 GB Mac.
+Measured on an Apple MacBook Pro M6 with 24 GB of memory. 
 
 | Preset (five photos, TripoSR) | Rough shape | Finished | Peak memory |
 |---|---|---|---|
